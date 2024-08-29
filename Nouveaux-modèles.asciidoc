@@ -1,0 +1,234 @@
+
+= Nouveaux modèles
+:toc:
+
+== TeachingDomainModel
+
+orif/plafor/Models/TeachingDomainModel.php
+(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModel.php)
+
+tests/orif/plafor/Models/TeachingDomainModelTest.php
+(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingDomainModelTest.php)
+
+[source,php]
+----
+    protected $validationRules      = [
+        'fk_teaching_domain_title'     => 'is_natural_no_zero',
+        'fk_course_plan'        => 'is_natural_no_zero',
+        'domain_weight'     => 'decimal',
+
+         // TODO custom rule to accept 0 1 false true
+        'is_eliminatory' => 'required',
+    ];
+----
+
+=== find
+
+* id
+* title
+* course_plan_name
+* domain_weight
+* is_eliminatory
+* archive
+* fk_teaching_domain_title
+* fk_course_plan
+
+== TeachingSubjectModel
+
+orif/plafor/Models/TeachingSubjectModel.php
+(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingSubjectModel.php)
+
+tests/orif/plafor/Models/TeachingSubjectModelTest.php
+(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingSubjectModelTest.php)
+
+[source,php]
+----
+    protected $validationRules      = [
+        'fk_teaching_domain' => 'is_natural_no_zero',
+        'name' => 'string',
+        'subject_weight' => 'numeric', 
+    ];
+----
+
+=== find
+
+* id
+* name
+* subject_weight
+* archive
+* teaching_domain
+    ** id
+    ** fk_course_plan
+    ** fk_teaching_domain_title
+    ** domain_weight
+    ** is_eliminatory
+    ** archive
+    ** title
+    ** course_plan_name
+
+== TeachingModuleModel
+
+orif/plafor/Models/TeachingModuleModel.php
+(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingModuleModel.php)
+
+tests/orif/plafor/Models/TeachingModuleModelTest.php
+(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingModuleModelTest.php)
+
+
+[source,php]
+----
+    protected $validationRules      = [
+        'module_number' => 'is_natural_no_zero',
+        'official_name' => 'string',
+        'version' => 'is_natural_no_zero',
+    ];
+----
+
+=== find
+
+* id
+* module_number
+* official_name
+* version
+* archive
+
+
+== GradeModel
+
+orif/plafor/Models/GradeModel.php
+(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/GradeModel.php)
+
+tests/orif/plafor/Models/GradeModelTest.php
+(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/GradeModelTest.php)
+
+[source,php]
+----
+    protected $validationRules      = [
+        'fk_user_course' => 'is_natural_no_zero',
+        // TODO create a custom rule for only fk_teaching_subject or
+        // fk_teaching_subject
+        'fk_teaching_subject' => 'required_without[fk_teaching_module]',
+        'fk_teaching_module' => 'required_without[fk_teaching_subject]',
+        'date' => 'valid_date',
+        'grade' => 'greater_than_equal_to[0]|less_than_equal_to[6]',
+        // TODO create a custom rule for 0 1 true false
+        'is_school' => 'required'
+    ];
+----
+
+=== find 
+
+Si c’est une note de branche scolaire le tableau aura ces clés :
+
+* id
+* fk_user_course
+* fk_teaching_subject
+* date
+* grade
+* is_school
+* archive
+* teaching_subject_name
+
+Si c’est une note de module le tableau aura ces clés :
+
+* id
+* fk_user_course
+* fk_teaching_module
+* date
+* grade
+* is_school
+* archive
+* teaching_module_name
+
+=== getApprenticeSubjectGrades
+
+Récupère les notes d’un apprenti (user_course) sur une branche scolaire dans un
+tableau
+
+[source,php]
+----
+    public function getApprenticeSubjectGrades(int $id_user_course,
+        int $id_subject): array
+----
+
+Retourne un tableau avec les clés :
+
+* 0
+** fk_user_course
+** fk_teaching_subject
+** date
+** grade
+** archive
+// nom de la branche
+** name
+* 1
+** …
+
+=== getApprenticeModulesGrades
+
+Récupère les notes d’un apprenti (user_course) sur les modules (tout, école,
+interentreprise) dans un tableau
+
+[source,php]
+----
+    public function getApprenticeModulesGrades(int $id_user_course,
+        ?bool $is_school = null): array
+----
+
+Retourne un tableau avec les clés :
+
+* 0
+    ** fk_user_course
+    ** fk_teaching_module
+    ** date
+    ** grade
+    ** archive
+    ** official_name
+    ** is_school
+* 1
+    ** …
+
+=== getApprenticeModuleGrade
+
+Affiche la note d’un apprenti (user_course) sur un module
+
+[source,php]
+----
+    public function getApprenticeModuleGrade(int $id_user_course,
+        int $id_module): array
+----
+
+Retourne un tableau avec les clés :
+
+* fk_user_course
+* fk_teaching_module
+* date
+* grade
+* is_school
+* archive
+* official_name
+
+=== getApprenticeSubjectAverage
+
+Retourne la moyenne d’une branche scolaire d’un apprenti.
+
+[source,php]
+----
+    public function getApprenticeSubjectAverage(int $id_user_course,
+        int $id_subject): float
+----
+
+Retourne un nombre à virgule non arrondi.
+
+=== getApprenticeModuleAverage
+
+Retourne la moyenne des modules (tout, école, interentreprise) d’un apprenti.
+
+[source,php]
+----
+    public function getApprenticeModuleAverage(int $id_user_course,
+        ?bool $is_school = null): float
+----
+
+Retourne un nombre à virgule non arrondi.
+
