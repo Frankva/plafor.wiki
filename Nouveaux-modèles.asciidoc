@@ -22,6 +22,9 @@ tests/orif/plafor/Models/TeachingDomainModelTest.php
     ];
 ----
 
+Comment utiliser les validations dans le contrôleur
+https://www.codeigniter.com/user_guide/models/model.html#getting-validation-errors
+
 === find
 
 * id
@@ -83,6 +86,7 @@ tests/orif/plafor/Models/TeachingModuleModelTest.php
         'version' => 'is_natural_no_zero',
     ];
 ----
+
 
 === find
 
@@ -167,7 +171,7 @@ Retourne un tableau avec les clés :
 === getApprenticeModulesGrades
 
 Récupère les notes d’un apprenti (user_course) sur les modules (tout, école,
-interentreprise) dans un tableau
+interentreprises) dans un tableau
 
 [source,php]
 ----
@@ -222,7 +226,7 @@ Retourne un nombre à virgule non arrondi.
 
 === getApprenticeModuleAverage
 
-Retourne la moyenne des modules (tout, école, interentreprise) d’un apprenti.
+Retourne la moyenne des modules (tout, école, interentreprises) d’un apprenti.
 
 [source,php]
 ----
