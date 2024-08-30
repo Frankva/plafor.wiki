@@ -32,7 +32,9 @@ Un domaine éliminatoire fait échouer l'année scolaire, dans le cas où la moy
 
 Une matière représente une matière, ou branche, enseignée à l'école.
 
-Une matière a un nom.
+Une matière a un nom et est reliée à un domaine.
+
+Une matière peut être un module. La matière sera dans ce cas reliée à un module, et au domaine "Informatique".
 
 
 
@@ -59,8 +61,6 @@ Une matière a un nom.
 - Économie et droit
 - Français
 - Histoire et institutions politiques
-- Modules profesionnels
-- Modules inter-entreprises
 - Mathématiques
 - Travail pratique individuel
 
@@ -78,9 +78,7 @@ Une matière a un nom.
     - Travail personnel d'appronfondissement (TPA)
     - Examen final
 
-- **Informatique**
-    - Modules professionnels
-    - Modules inter-entreprises
+- **Informatique** (Comporte les modules, pas de matières)
 
 - **Maturité professionnelle technique**
     - Allemand
@@ -100,6 +98,7 @@ Une matière a un nom.
 # Types d'apprentis
 
 Trois types d'élèves peuvent exister : ceux qui effectuent une formation...
+
 - Avec l’enseignement de la culture générale (avec ECG)
 - Avec une dispense de l’enseignement de la culture générale (dispensé ECG)
 - En maturité professionnelle intégrée (en MATU)
@@ -117,7 +116,7 @@ informatique et travail pratique individuel.
 
 # Moyennes
 
-Les moyennes des matières sont calculées à partir des notes de chaque matière.
+Les moyennes des domaines sont calculées à partir des notes de chaque matière à l'intérieur. Chaque matière peut avoir un poids sur la moyenne du domaine.
 
 Afin de former une note de CFC finale, la moyenne de chaque domaine est pondérée. La moyenne de ces moyennes donne la note de CFC.
 
