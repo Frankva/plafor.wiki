@@ -132,6 +132,7 @@ Si c’est une note de branche scolaire le tableau aura ces clés :
 * is_school
 * archive
 * teaching_subject_name
+* user_id
 
 Si c’est une note de module le tableau aura ces clés :
 
