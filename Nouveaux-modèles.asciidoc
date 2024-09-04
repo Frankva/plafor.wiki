@@ -95,7 +95,7 @@ tests/orif/plafor/Models/TeachingModuleModelTest.php
 * official_name
 * version
 * archive
-* teaching_domains
+* teaching_domains _(with deleted)_
     ** 0
         *** id
         *** fk_teaching_domain_title
