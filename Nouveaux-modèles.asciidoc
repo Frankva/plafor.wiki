@@ -95,6 +95,18 @@ tests/orif/plafor/Models/TeachingModuleModelTest.php
 * official_name
 * version
 * archive
+* teaching_domains
+    ** 0
+        *** id
+        *** fk_teaching_domain_title
+        *** fk_course_plan
+        *** domain_weight
+        *** is_eliminatory
+        *** archive
+        *** title
+        *** course_plan_name
+    ** 1
+        *** …
 
 
 == GradeModel
