@@ -122,7 +122,7 @@ tests/orif/plafor/Models/GradeModelTest.php
     protected $validationRules      = [
         'fk_user_course' => 'is_natural_no_zero',
         // TODO create a custom rule for only fk_teaching_subject or
-        // fk_teaching_subject
+        // fk_teaching_module
         'fk_teaching_subject' => 'required_without[fk_teaching_module]',
         'fk_teaching_module' => 'required_without[fk_teaching_subject]',
         'date' => 'valid_date',
