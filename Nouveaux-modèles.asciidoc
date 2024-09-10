@@ -36,6 +36,9 @@ https://www.codeigniter.com/user_guide/models/model.html#getting-validation-erro
 * fk_teaching_domain_title
 * fk_course_plan
 
+=== getModules
+
+
 == TeachingSubjectModel
 
 orif/plafor/Models/TeachingSubjectModel.php
