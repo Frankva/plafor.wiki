@@ -1,4 +1,3 @@
-
 = Nouveaux modèles
 :toc:
 
@@ -37,6 +36,38 @@ https://www.codeigniter.com/user_guide/models/model.html#getting-validation-erro
 * fk_course_plan
 
 === getModules
+
+
+[source,php]
+----
+    public function getModules(int $domainId, ?bool $withDeleted = true) :array
+----
+
+Prendre l’id du TeachingDomain en paramètre.
+
+Utilise `getByTeachingDomainId` du modèle `TeachingModulesModel`.
+
+Retour un tableau avec les clés suivant :
+
+* 0
+    ** id
+    ** module_number
+    ** official_name
+    ** version
+    ** teaching_domains
+        *** 0
+            **** id
+            **** fk_teaching_domain_title
+            **** fk_course_plan
+            **** domain_weight
+            **** is_eliminatory
+            **** archive
+            **** title
+            **** course_plan_name
+        *** 1
+            **** …
+* 1
+    ** …
 
 
 == TeachingSubjectModel
@@ -110,6 +141,39 @@ tests/orif/plafor/Models/TeachingModuleModelTest.php
         *** course_plan_name
     ** 1
         *** …
+
+
+=== getByTeachingDomainId
+
+[source,php]
+----
+    public function getByTeachingDomainId(int $domainId, ?bool
+        $withDeleted = true): array
+----
+
+Prendre l’id du TeachingDomain en paramètre.
+
+Retour un tableau avec les clés suivant :
+
+* 0
+    ** id
+    ** module_number
+    ** official_name
+    ** version
+    ** teaching_domains
+        *** 0
+            **** id
+            **** fk_teaching_domain_title
+            **** fk_course_plan
+            **** domain_weight
+            **** is_eliminatory
+            **** archive
+            **** title
+            **** course_plan_name
+        *** 1
+            **** …
+* 1
+    ** …
 
 
 == GradeModel
