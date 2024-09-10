@@ -186,14 +186,14 @@ tests/orif/plafor/Models/GradeModelTest.php
 ----
     protected $validationRules      = [
         'fk_user_course' => 'is_natural_no_zero',
-        // TODO create a custom rule for only fk_teaching_subject or
-        // fk_teaching_module
-        'fk_teaching_subject' => 'required_without[fk_teaching_module]',
-        'fk_teaching_module' => 'required_without[fk_teaching_subject]',
+        'fk_teaching_subject' => 'required_without[fk_teaching_module]|'
+            . 'is_module_xor_subject[]',
+        'fk_teaching_module' => 'required_without[fk_teaching_subject]|'
+            . 'is_module_xor_subject[]',
         'date' => 'valid_date',
         'grade' => 'greater_than_equal_to[0]|less_than_equal_to[6]',
-        // TODO create a custom rule for 0 1 true false
-        'is_school' => 'required'
+        'is_school' => 'required|is_boolean_or_binary_value'
+
     ];
 ----
 
@@ -297,10 +297,19 @@ Retourne la moyenne d’une branche scolaire d’un apprenti.
 [source,php]
 ----
     public function getApprenticeSubjectAverage(int $id_user_course,
-        int $id_subject): float
+        int $id_subject, ?callable $round_method = null): float
 ----
 
-Retourne un nombre à virgule non arrondi.
+Retourne un nombre à virgule.
+
+==== exemple d’utilisation
+
+[source,php]
+----
+     $data = $gradeModel->getApprenticeSubjectAverage($id_user_course,
+         $id_subject, [$gradeModel, 'roundHalfPoint']);
+----
+
 
 === getApprenticeModuleAverage
 
@@ -309,8 +318,16 @@ Retourne la moyenne des modules (tout, école, interentreprises) d’un apprenti
 [source,php]
 ----
     public function getApprenticeModuleAverage(int $id_user_course,
-        ?bool $is_school = null): float
+        ?bool $is_school = null, ?callable $round_method = null): float
 ----
 
-Retourne un nombre à virgule non arrondi.
+Retourne un nombre à virgule.
 
+==== exemple d’utilisation
+
+[source,php]
+----
+     $data = $gradeModel->getApprenticeModuleAverage($id_user_course,
+         $is_school, [$gradeModel, 'roundHalfPoint']);
+
+----
