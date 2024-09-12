@@ -331,3 +331,27 @@ Retourne un nombre à virgule.
          $is_school, [$gradeModel, 'roundHalfPoint']);
 
 ----
+
+== TeachingDomainModuleModel
+
+=== find
+
+* id
+* archive
+* teachingDomain
+    ** id
+    ** fk_course_plan
+    ** fk_teaching_domain_title
+    ** domain_weight
+    ** is_eliminatory
+    ** archive
+    ** title
+    ** course_plan_name
+* teachingModule
+    ** id
+    ** module_number
+    ** official_name
+    ** version
+    ** archive
+    ** teaching_domains
+        *** …
