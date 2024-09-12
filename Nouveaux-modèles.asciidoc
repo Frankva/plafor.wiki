@@ -3,6 +3,10 @@
 
 == TeachingDomainModel
 
+
+image::https://github.com/user-attachments/assets/fbaec619-6155-4658-a403-a8289028436a[link=https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es]
+
+
 orif/plafor/Models/TeachingDomainModel.php
 https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModel.php
 
@@ -36,6 +40,9 @@ Retourne un tableau avec les clés suivantes :
 * fk_course_plan
 
 == TeachingSubjectModel
+
+image::https://github.com/user-attachments/assets/56d20b91-823a-41f5-aff9-31e5d34dc9ea[link="https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es"]
+
 
 orif/plafor/Models/TeachingSubjectModel.php
 https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingSubjectModel.php
@@ -71,6 +78,8 @@ Retourne un tableau avec les clés suivantes :
     ** course_plan_name
 
 == TeachingModuleModel
+
+image::https://github.com/user-attachments/assets/f771d5cc-92e2-4607-aae6-0bfe07bae49a[link=https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es]
 
 orif/plafor/Models/TeachingModuleModel.php
 https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingModuleModel.php
@@ -146,6 +155,9 @@ Retour un tableau avec les clés suivant :
 
 
 == GradeModel
+
+image::https://github.com/user-attachments/assets/ba961345-7eb9-4504-97c0-57f4b5987241[link="https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es"]
+
 
 orif/plafor/Models/GradeModel.php
 https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/GradeModel.php
@@ -311,6 +323,9 @@ Retourne la moyenne arrondi au 0.5.
 ----
 
 == TeachingDomainModuleModel
+
+image::https://github.com/user-attachments/assets/413377df-2708-4f63-b373-5cace6015275[link="https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es"]
+
 
 orif/plafor/Models/TeachingDomainModuleModel.php
 https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModuleModel.php
