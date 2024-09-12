@@ -257,7 +257,8 @@ Retourne un tableau avec les clés :
 
 === getApprenticeSubjectAverage
 
-Retourne la moyenne d’une branche scolaire d’un apprenti.
+Retourne la moyenne d’une branche scolaire d’un apprenti. Arrondi au 0.1 par
+défaut.
 
 [source,php]
 ----
@@ -267,7 +268,9 @@ Retourne la moyenne d’une branche scolaire d’un apprenti.
 
 Retourne un nombre à virgule.
 
-==== exemple d’utilisation
+==== Exemple d’utilisation
+
+Retourne la moyenne arrondi au 0.5.
 
 [source,php]
 ----
@@ -279,6 +282,7 @@ Retourne un nombre à virgule.
 === getApprenticeModuleAverage
 
 Retourne la moyenne des modules (tout, école, interentreprises) d’un apprenti.
+Arrondi au 0.1 par défaut.
 
 [source,php]
 ----
@@ -289,6 +293,8 @@ Retourne la moyenne des modules (tout, école, interentreprises) d’un apprenti
 Retourne un nombre à virgule.
 
 ==== exemple d’utilisation
+
+Retourne la moyenne arrondi au 0.5.
 
 [source,php]
 ----
