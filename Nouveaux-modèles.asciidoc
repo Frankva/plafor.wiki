@@ -4,10 +4,10 @@
 == TeachingDomainModel
 
 orif/plafor/Models/TeachingDomainModel.php
-(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModel.php)
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModel.php
 
 tests/orif/plafor/Models/TeachingDomainModelTest.php
-(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingDomainModelTest.php)
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingDomainModelTest.php
 
 [source,php]
 ----
@@ -24,9 +24,11 @@ https://www.codeigniter.com/user_guide/models/model.html#getting-validation-erro
 
 === find
 
+Retourne un tableau avec les clés suivantes :
+
 * id
-* title
-* course_plan_name
+* **title**
+* **course_plan_name**
 * domain_weight
 * is_eliminatory
 * archive
@@ -36,10 +38,10 @@ https://www.codeigniter.com/user_guide/models/model.html#getting-validation-erro
 == TeachingSubjectModel
 
 orif/plafor/Models/TeachingSubjectModel.php
-(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingSubjectModel.php)
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingSubjectModel.php
 
 tests/orif/plafor/Models/TeachingSubjectModelTest.php
-(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingSubjectModelTest.php)
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingSubjectModelTest.php
 
 [source,php]
 ----
@@ -52,11 +54,13 @@ tests/orif/plafor/Models/TeachingSubjectModelTest.php
 
 === find
 
+Retourne un tableau avec les clés suivantes :
+
 * id
 * name
 * subject_weight
 * archive
-* teaching_domain
+* **teaching_domain**
     ** id
     ** fk_course_plan
     ** fk_teaching_domain_title
@@ -69,10 +73,10 @@ tests/orif/plafor/Models/TeachingSubjectModelTest.php
 == TeachingModuleModel
 
 orif/plafor/Models/TeachingModuleModel.php
-(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingModuleModel.php)
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingModuleModel.php
 
 tests/orif/plafor/Models/TeachingModuleModelTest.php
-(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingModuleModelTest.php)
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingModuleModelTest.php
 
 
 [source,php]
@@ -87,12 +91,14 @@ tests/orif/plafor/Models/TeachingModuleModelTest.php
 
 === find
 
+Retourne un tableau avec les clés suivantes :
+
 * id
 * module_number
 * official_name
 * version
 * archive
-* teaching_domains _(with deleted)_
+* **teaching_domains** _(with deleted)_
     ** 0
         *** id
         *** fk_teaching_domain_title
@@ -142,10 +148,10 @@ Retour un tableau avec les clés suivant :
 == GradeModel
 
 orif/plafor/Models/GradeModel.php
-(https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/GradeModel.php)
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/GradeModel.php
 
 tests/orif/plafor/Models/GradeModelTest.php
-(https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/GradeModelTest.php)
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/GradeModelTest.php
 
 [source,php]
 ----
@@ -173,8 +179,8 @@ Si c’est une note de branche scolaire le tableau aura ces clés :
 * grade
 * is_school
 * archive
-* teaching_subject_name
-* user_id
+* **teaching_subject_name**
+* **user_id**
 
 Si c’est une note de module le tableau aura ces clés :
 
@@ -185,7 +191,8 @@ Si c’est une note de module le tableau aura ces clés :
 * grade
 * is_school
 * archive
-* teaching_module_name
+* **teaching_module_name**
+* **user_id**
 
 === getApprenticeSubjectGrades
 
@@ -292,7 +299,7 @@ Arrondi au 0.1 par défaut.
 
 Retourne un nombre à virgule.
 
-==== exemple d’utilisation
+==== Exemple d’utilisation
 
 Retourne la moyenne arrondi au 0.5.
 
@@ -324,9 +331,11 @@ https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/Teach
 
 === find
 
+Retourne un tableau avec les clés suivantes :
+
 * id
 * archive
-* teachingDomain _(with deleted)_
+* **teachingDomain** _(with deleted)_
     ** id
     ** fk_course_plan
     ** fk_teaching_domain_title
@@ -335,7 +344,7 @@ https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/Teach
     ** archive
     ** title
     ** course_plan_name
-* teachingModule _(with deleted)_
+* **teachingModule** _(with deleted)_
     ** id
     ** module_number
     ** official_name
