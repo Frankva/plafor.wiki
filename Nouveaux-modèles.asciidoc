@@ -305,11 +305,28 @@ Retourne la moyenne arrondi au 0.5.
 
 == TeachingDomainModuleModel
 
+orif/plafor/Models/TeachingDomainModuleModel.php
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainModuleModel.php
+
+tests/orif/plafor/Models/TeachingDomainModuleModelTest.php
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingDomainModuleModelTest.php
+
+
+[source,php]
+----
+    protected $validationRules      = [
+        'fk_teaching_domain' => 
+        'is_natural_no_zero|isDomainModuleLinkUnique[]',
+        'fk_teaching_module' =>
+        'is_natural_no_zero|isDomainModuleLinkUnique[]',
+    ];
+----
+
 === find
 
 * id
 * archive
-* teachingDomain
+* teachingDomain _(with deleted)_
     ** id
     ** fk_course_plan
     ** fk_teaching_domain_title
@@ -318,7 +335,7 @@ Retourne la moyenne arrondi au 0.5.
     ** archive
     ** title
     ** course_plan_name
-* teachingModule
+* teachingModule _(with deleted)_
     ** id
     ** module_number
     ** official_name
@@ -326,3 +343,20 @@ Retourne la moyenne arrondi au 0.5.
     ** archive
     ** teaching_domains
         *** …
+
+=== existsLinkBetweenDomainAndModule
+
+Vérifie si un domaine est déjà lié à un module.
+
+Retourne `true` si c'est déjà lié, sinon `false`.
+
+Ne vérifie pas les liens soft deleted.
+
+Prends l'id du domaine et l'id du module.
+
+
+[source,php]
+----
+    public function existsLinkBetweenDomainAndModule(int $domainId, int
+        $moduleId): bool
+----
