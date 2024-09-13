@@ -1,5 +1,7 @@
 **Suppressions**
 
+![UmmPjYE8iNHHyQND-db-plafor-notes-v3-drawio](https://github.com/user-attachments/assets/08e23c54-689b-4664-b74e-b61d10d6d5dc)
+
 *   **Notes** : la suppression d'une note efface une note. Il n'y a pas de conséquences sur les autres tables.
 *   **Sujets** : la suppression d'un sujet entraînerait des notes sans sujet ni module. Pour éviter cela, il est recommandé de :
     *   Effacer les notes liées au sujet avant de le supprimer.
