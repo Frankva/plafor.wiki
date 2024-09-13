@@ -387,6 +387,17 @@ Prends l'id du domaine et l'id du module.
 
 == TeachingDomainTitleModel
 
+image::https://github.com/user-attachments/assets/4a3ce938-a755-42fa-b26d-785fd349db93[link="https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es"]
+
+
+orif/plafor/Models/TeachingDomainTitleModel.php
+https://github.com/Frankva/plafor/blob/add_models/orif/plafor/Models/TeachingDomainTitleModel.php
+
+orif/plafor/Models/TeachingDomainTitleModelTest.php
+https://github.com/Frankva/plafor/blob/add_models/tests/orif/plafor/Models/TeachingDomainTitleModelTest.php
+
+
+
 [source,php]
 ----
     protected $validationRules      = [
