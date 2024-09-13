@@ -384,3 +384,12 @@ Prends l'id du domaine et l'id du module.
     public function existsLinkBetweenDomainAndModule(int $domainId, int
         $moduleId): bool
 ----
+
+== TeachingDomainTitleModel
+
+[source,php]
+----
+    protected $validationRules      = [
+        'title' => 'string|max_length[50]'
+    ];
+----
