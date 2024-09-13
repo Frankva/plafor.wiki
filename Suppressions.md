@@ -1,0 +1,14 @@
+**Suppressions**
+
+*   **Notes** : la suppression d'une note efface une note. Il n'y a pas de conséquences sur les autres tables.
+*   **Sujets** : la suppression d'un sujet entraînerait des notes sans sujet ni module. Pour éviter cela, il est recommandé de :
+    *   Effacer les notes liées au sujet avant de le supprimer.
+*   **Modules** : la suppression d'un module entraînerait des notes sans sujet ni module, ainsi que des liens dans la table intermédiaire avec des valeurs null. Pour éviter cela, il est recommandé de :
+    *   Effacer les liens dans la table intermédiaire en même temps que le module.
+    *   Effacer les notes liées au module avant de le supprimer.
+*   **Modules_par_domaine** : la suppression d'un module d'un domaine ne cause pas de problèmes. Cependant, il est possible de vérifier si un module n'est relié à rien pour l'effacer.
+*   **Domaines** : la suppression d'un domaine entraînerait des sujets et des modules sans domaine, ainsi que des titres non utilisés. Pour éviter cela, il est recommandé de :
+    *   Vérifier si un titre n'est relié à rien pour l'effacer.
+    *   Vérifier si un sujet n'est relié à rien pour l'effacer (voir **Sujets**).
+    *   Vérifier si un module n'est relié à rien pour l'effacer (voir **Modules_par_domaine** et **Modules**).
+*   **Titres_de_domaine** : la suppression d'un titre ne cause pas de problèmes, mais il y aurait des domaines sans titre.
