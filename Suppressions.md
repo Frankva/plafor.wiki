@@ -9,6 +9,7 @@ les autres tables.
 La suppression d'un sujet entraînerait des notes sans sujet ni module. Pour
 éviter cela, il est possible de :
 - Effacer les notes liées au sujet avant de le supprimer.
+
 Ou bien :
 - Interdire la suppression des sujets et autoriser que la désactivation.
 ## Modules [`teaching_module`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_module)
@@ -17,6 +18,7 @@ que des liens dans la table intermédiaire avec des valeurs null. Pour éviter
 cela, il est possible de :
 - Effacer les liens dans la table intermédiaire en même temps que le module.
 - Effacer les notes liées au module avant de le supprimer.
+
 Ou bien :
 - Interdire la suppression des modules et autoriser que la désactivation.
 ## Modules_par_domaine [`teaching_domain_module`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_domain_module) :
@@ -33,6 +35,7 @@ de :
 - Vérifier si un module n'est relié à rien pour l'effacer (voir
   [Modules_par_domaine](#modules_par_domaine-teaching_domain_module) et
   [Modules](#modules-teaching_module)).
+
 Ou bien :
 - Interdire la suppression des domaines et autoriser que la désactivation.
 ## Titres_de_domaine [`teaching_domain_title`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_domain_title)
