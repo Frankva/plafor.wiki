@@ -83,6 +83,15 @@ CREATE TABLE `course_plan` (
 ```
 
 ## grade
+| grade | |
+|:-|:-|
+| PK | id |
+| FK | fk_user_course |
+| FK | fk_teaching_subject |
+| FK | fk_teaching_module |
+|    | date |
+|    | is_shool |
+|    | archive |
 ```php
 CREATE TABLE `grade` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -150,6 +159,17 @@ CREATE TABLE `operational_competence` (
 ```
 
 ## teaching_domain
+
+| teaching_domain              ||
+|:---|:-------------------------|
+| PK | id                       |
+| FK | fk_teaching_domain_title |
+| FK | fk_course_plan           |
+|    | domain_weight            |
+|    | is_eliminatory           |
+|    | archive                  |
+
+
 ```php
 CREATE TABLE `teaching_domain` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -167,6 +187,14 @@ CREATE TABLE `teaching_domain` (
 ```
 
 ## teaching_domain_module
+| teaching_domain_module ||
+|:---|:-------------------|
+| PK | id                 |
+| FK | fk_teaching_domain |
+| FK | fk_teaching_module |
+|    | archive            |
+
+
 ```php
 CREATE TABLE `teaching_domain_module` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -182,6 +210,12 @@ CREATE TABLE `teaching_domain_module` (
 ```
 
 ## teaching_domain_title
+
+| teaching_domain_title ||
+|:---|:------|
+| PK | id    |
+|    | title |
+
 ```php
 CREATE TABLE `teaching_domain_title` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -191,6 +225,14 @@ CREATE TABLE `teaching_domain_title` (
 ```
 
 ## teaching_module
+| teaching_module    ||
+|:---|:---------------|
+| PK | id             |
+|    | module_number  |
+|    | name           |
+|    | subject_weight |
+|    | archive        |
+
 ```php
 CREATE TABLE `teaching_module` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -203,6 +245,15 @@ CREATE TABLE `teaching_module` (
 ```
 
 ## teaching_subject
+| teaching_subject |	  |
+|:---|:-------------------|
+| PK | id                 |
+| FK | fk_teaching_domain |
+|    | name				  |
+|    | subject_weight	  |
+|    | archive			  |
+
+
 ```php
 CREATE TABLE `teaching_subject` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
