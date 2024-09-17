@@ -84,7 +84,7 @@ CREATE TABLE `course_plan` (
 
 ## grade
 | grade | |
-|:-|:-|
+| -- | -- |
 | PK | id |
 | FK | fk_user_course |
 | FK | fk_teaching_subject |
@@ -161,7 +161,7 @@ CREATE TABLE `operational_competence` (
 ## teaching_domain
 
 | teaching_domain              ||
-|:---|:-------------------------|
+| --- | ----------------------- |
 | PK | id                       |
 | FK | fk_teaching_domain_title |
 | FK | fk_course_plan           |
@@ -188,7 +188,7 @@ CREATE TABLE `teaching_domain` (
 
 ## teaching_domain_module
 | teaching_domain_module ||
-|:---|:-------------------|
+| -- | ------------------ |
 | PK | id                 |
 | FK | fk_teaching_domain |
 | FK | fk_teaching_module |
@@ -212,7 +212,7 @@ CREATE TABLE `teaching_domain_module` (
 ## teaching_domain_title
 
 | teaching_domain_title ||
-|:---|:------|
+| ---| ----- |
 | PK | id    |
 |    | title |
 
@@ -226,7 +226,7 @@ CREATE TABLE `teaching_domain_title` (
 
 ## teaching_module
 | teaching_module    ||
-|:---|:---------------|
+| -- | -------------- |
 | PK | id             |
 |    | module_number  |
 |    | name           |
@@ -246,7 +246,7 @@ CREATE TABLE `teaching_module` (
 
 ## teaching_subject
 | teaching_subject |	  |
-|:---|:-------------------|
+| -- | ------------------ |
 | PK | id                 |
 | FK | fk_teaching_domain |
 |    | name				  |
