@@ -1,13 +1,18 @@
 # MLD
 ![UmmPjYE8iNHHyQND-db-plafor-notes-v3-drawio](https://github.com/user-attachments/assets/08e23c54-689b-4664-b74e-b61d10d6d5dc)
 # MPD
-```sql
+
+## acquisition_level
+```php
 CREATE TABLE `acquisition_level` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(20) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## acquisition_status
+```php
 CREATE TABLE `acquisition_status` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_objective` int(10) unsigned DEFAULT NULL,
@@ -21,7 +26,10 @@ CREATE TABLE `acquisition_status` (
   CONSTRAINT `acquisition_status_fk_objective_foreign` FOREIGN KEY (`fk_objective`) REFERENCES `objective` (`id`),
   CONSTRAINT `acquisition_status_fk_user_course_foreign` FOREIGN KEY (`fk_user_course`) REFERENCES `user_course` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## ci_sessions
+```php
 CREATE TABLE `ci_sessions` (
   `id` varchar(128) NOT NULL,
   `ip_address` varchar(45) NOT NULL,
@@ -30,7 +38,10 @@ CREATE TABLE `ci_sessions` (
   PRIMARY KEY (`id`),
   KEY `timestamp` (`timestamp`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## comment
+```php
 CREATE TABLE `comment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_trainer` int(10) unsigned DEFAULT NULL,
@@ -43,7 +54,10 @@ CREATE TABLE `comment` (
   CONSTRAINT `comment_fk_acquisition_status_foreign` FOREIGN KEY (`fk_acquisition_status`) REFERENCES `acquisition_status` (`id`),
   CONSTRAINT `comment_fk_trainer_foreign` FOREIGN KEY (`fk_trainer`) REFERENCES `user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## competence_domain
+```php
 CREATE TABLE `competence_domain` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_course_plan` int(10) unsigned DEFAULT NULL,
@@ -54,7 +68,10 @@ CREATE TABLE `competence_domain` (
   KEY `competence_domain_fk_course_plan_foreign` (`fk_course_plan`),
   CONSTRAINT `competence_domain_fk_course_plan_foreign` FOREIGN KEY (`fk_course_plan`) REFERENCES `course_plan` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## course_plan
+```php
 CREATE TABLE `course_plan` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `formation_number` varchar(5) NOT NULL,
@@ -63,7 +80,10 @@ CREATE TABLE `course_plan` (
   `archive` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## grade
+```php
 CREATE TABLE `grade` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `fk_user_course` int(10) unsigned DEFAULT NULL,
@@ -81,7 +101,10 @@ CREATE TABLE `grade` (
   CONSTRAINT `grade_fk_teaching_subject_foreign` FOREIGN KEY (`fk_teaching_subject`) REFERENCES `teaching_subject` (`id`),
   CONSTRAINT `grade_fk_user_course_foreign` FOREIGN KEY (`fk_user_course`) REFERENCES `user_course` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## migrations
+```php
 CREATE TABLE `migrations` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `version` varchar(255) NOT NULL,
@@ -92,7 +115,10 @@ CREATE TABLE `migrations` (
   `batch` int(11) unsigned NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## objective
+```php
 CREATE TABLE `objective` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_operational_competence` int(10) unsigned DEFAULT NULL,
@@ -104,7 +130,10 @@ CREATE TABLE `objective` (
   KEY `objective_fk_operational_competence_foreign` (`fk_operational_competence`),
   CONSTRAINT `objective_fk_operational_competence_foreign` FOREIGN KEY (`fk_operational_competence`) REFERENCES `operational_competence` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## operational_competence
+```php
 CREATE TABLE `operational_competence` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_competence_domain` int(10) unsigned DEFAULT NULL,
@@ -118,7 +147,10 @@ CREATE TABLE `operational_competence` (
   KEY `operational_competence_fk_competence_domain_foreign` (`fk_competence_domain`),
   CONSTRAINT `operational_competence_fk_competence_domain_foreign` FOREIGN KEY (`fk_competence_domain`) REFERENCES `competence_domain` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## teaching_domain
+```php
 CREATE TABLE `teaching_domain` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `fk_course_plan` int(10) unsigned DEFAULT NULL,
@@ -132,7 +164,10 @@ CREATE TABLE `teaching_domain` (
   CONSTRAINT `teaching_domain_fk_course_plan_foreign` FOREIGN KEY (`fk_course_plan`) REFERENCES `course_plan` (`id`),
   CONSTRAINT `teaching_domain_fk_teaching_domain_title_foreign` FOREIGN KEY (`fk_teaching_domain_title`) REFERENCES `teaching_domain_title` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## teaching_domain_module
+```php
 CREATE TABLE `teaching_domain_module` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `fk_teaching_domain` int(10) unsigned DEFAULT NULL,
@@ -144,13 +179,19 @@ CREATE TABLE `teaching_domain_module` (
   CONSTRAINT `teaching_domain_module_fk_teaching_domain_foreign` FOREIGN KEY (`fk_teaching_domain`) REFERENCES `teaching_domain` (`id`),
   CONSTRAINT `teaching_domain_module_fk_teaching_module_foreign` FOREIGN KEY (`fk_teaching_module`) REFERENCES `teaching_module` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## teaching_domain_title
+```php
 CREATE TABLE `teaching_domain_title` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(50) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## teaching_module
+```php
 CREATE TABLE `teaching_module` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `module_number` smallint(5) unsigned NOT NULL,
@@ -159,7 +200,10 @@ CREATE TABLE `teaching_module` (
   `archive` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## teaching_subject
+```php
 CREATE TABLE `teaching_subject` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `fk_teaching_domain` int(10) unsigned DEFAULT NULL,
@@ -170,7 +214,10 @@ CREATE TABLE `teaching_subject` (
   KEY `teaching_subject_fk_teaching_domain_foreign` (`fk_teaching_domain`),
   CONSTRAINT `teaching_subject_fk_teaching_domain_foreign` FOREIGN KEY (`fk_teaching_domain`) REFERENCES `teaching_domain` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## trainer_apprentice
+```php
 CREATE TABLE `trainer_apprentice` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_trainer` int(11) unsigned DEFAULT NULL,
@@ -181,7 +228,10 @@ CREATE TABLE `trainer_apprentice` (
   CONSTRAINT `trainer_apprentice_fk_apprentice_foreign` FOREIGN KEY (`fk_apprentice`) REFERENCES `user` (`id`),
   CONSTRAINT `trainer_apprentice_fk_trainer_foreign` FOREIGN KEY (`fk_trainer`) REFERENCES `user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## user
+```php
 CREATE TABLE `user` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_user_type` int(10) unsigned NOT NULL,
@@ -195,7 +245,10 @@ CREATE TABLE `user` (
   KEY `user_fk_user_type_foreign` (`fk_user_type`),
   CONSTRAINT `user_fk_user_type_foreign` FOREIGN KEY (`fk_user_type`) REFERENCES `user_type` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## user_course
+```php
 CREATE TABLE `user_course` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `fk_user` int(10) unsigned DEFAULT NULL,
@@ -211,18 +264,23 @@ CREATE TABLE `user_course` (
   CONSTRAINT `user_course_fk_status_foreign` FOREIGN KEY (`fk_status`) REFERENCES `user_course_status` (`id`),
   CONSTRAINT `user_course_fk_user_foreign` FOREIGN KEY (`fk_user`) REFERENCES `user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## user_course_status
+```php
 CREATE TABLE `user_course_status` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(20) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+```
 
+## user_type
+```php
 CREATE TABLE `user_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(45) NOT NULL,
   `access_level` int(11) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-
 ```
