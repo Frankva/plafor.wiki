@@ -26,14 +26,14 @@ cela, il est possible de :
 
 Ou bien :
 - Interdire la suppression des modules et autoriser que la désactivation.
-## Modules_par_domaine [`teaching_domain_module`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_domain_module) :
+## Modules_par_domaine [`teaching_domain_module`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_domain_module)
 La suppression du lien entre un module et un domaine ne cause pas de problèmes.
 Cependant, il est possible de vérifier si un module n'est relié à rien pour
 l'effacer.
 ## Domaines [`teaching_domain`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#teaching_domain)
 La suppression d'un domaine entraînerait des sujets et des modules sans
 domaine, ainsi que des titres non utilisés. Pour éviter cela, il est possible
-de :
+de :
 - Vérifier si un titre n'est relié à rien pour l'effacer.
 - Vérifier si un sujet n'est relié à rien pour l'effacer (voir
   [Sujets](#sujets-teaching_subject)).
