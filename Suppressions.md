@@ -1,6 +1,11 @@
 # Suppressions
 
+<details>
+<summary>Schéma de la base de données</summary>
+
 ![UmmPjYE8iNHHyQND-db-plafor-notes-v3-drawio](https://github.com/user-attachments/assets/08e23c54-689b-4664-b74e-b61d10d6d5dc)
+
+</details>
 
 ## Notes [`grade`](https://github.com/Frankva/plafor/wiki/Sch%C3%A9ma-de-la-base-de-donn%C3%A9es#grade)
 La suppression d'une note efface une note. Il n'y a pas de conséquences sur
