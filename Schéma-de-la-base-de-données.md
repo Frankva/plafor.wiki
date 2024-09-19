@@ -212,16 +212,19 @@ CREATE TABLE `teaching_domain_module` (
 ## teaching_domain_title
 
 | teaching_domain_title ||
-| ---| ----- |
-| PK | id    |
-|    | title |
+| ---| ------- |
+| PK | id      |
+|    | title   |
+|    | archive |
 
 ```php
 CREATE TABLE `teaching_domain_title` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(50) NOT NULL,
+  `archive` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
 ```
 
 ## teaching_module
