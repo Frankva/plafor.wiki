@@ -1,6 +1,8 @@
 # MLD
 
-![db_plafor_notes_v3 drawio](https://github.com/user-attachments/assets/1ce5afed-c946-4da9-93bf-4e3da8a6bba1)
+![db_plafor_notes_v3 drawio](https://github.com/user-attachments/assets/fb5efeed-cb24-4f94-9cfd-8dce24fc34de)
+
+
 
 
 # MPD
