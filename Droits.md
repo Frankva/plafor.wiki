@@ -1,5 +1,5 @@
 ![DroitsPlafor-1-c](https://github.com/user-attachments/assets/a20a6550-0401-4466-9748-b625e52d1526)
 ![DroitsPlafor-2-c](https://github.com/user-attachments/assets/4c08e379-10a1-4d00-ad13-4c1f4bdf88dd)
-![DroitsPlafor-3-c](https://github.com/user-attachments/assets/ca8e98b4-cc66-47cb-8b17-5bbd2b052347)
+![DroitsPlafor3-c2](https://github.com/user-attachments/assets/6618ca1e-2a3f-486a-a02e-f576728102fa)
 ![DroitsPlafor1-c2](https://github.com/user-attachments/assets/3b96eb82-f94a-4ec9-9ad6-21c01b1373a1)
 ![DroitsPlafor2-c2](https://github.com/user-attachments/assets/592ea973-92e2-4d4c-a137-f414e8a1dceb)
