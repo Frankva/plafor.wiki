@@ -1,10 +1,5 @@
 # MLD
-
-![db_plafor_notes_v3 drawio](https://github.com/user-attachments/assets/fb5efeed-cb24-4f94-9cfd-8dce24fc34de)
-
-
-
-
+![db_plafor_notes_v3_1-c2](https://github.com/user-attachments/assets/ce65d586-458c-428a-a0fb-d78f43839c2d)
 # MPD
 
 ## acquisition_level
