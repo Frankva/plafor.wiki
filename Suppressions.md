@@ -1,5 +1,5 @@
 # Suppressions
-
+Ce document est obselète, il a été remplacer par [Gestion-des-contraintes-en-cas-de-suppresion](../Gestion-des-contraintes-en-cas-de-suppresion)
 <details>
 <summary>Schéma de la base de données</summary>
 
